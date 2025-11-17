@@ -1,4 +1,6 @@
-use std::mem;
+use core::mem;
+
+use alloc::vec::Vec;
 
 /// Our int keys are simply the big-endian representation bytes for unsigned ints,
 /// but "sign-flipped" (xored msb) big-endian bytes for signed ints.

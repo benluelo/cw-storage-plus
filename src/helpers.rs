@@ -4,7 +4,10 @@
 //! Everything in this file is only responsible for building such keys
 //! and is in no way specific to any kind of storage.
 
-use std::any::type_name;
+use alloc::format;
+use alloc::string::String;
+
+use core::any::type_name;
 
 use cosmwasm_std::{
     to_json_vec, Addr, Binary, ContractResult, CustomQuery, QuerierWrapper, QueryRequest, StdError,

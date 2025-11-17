@@ -1,6 +1,9 @@
 use serde::de::DeserializeOwned;
 use serde::Serialize;
 
+use alloc::boxed::Box;
+use alloc::vec::Vec;
+
 use cosmwasm_std::{StdError, StdResult, Storage};
 
 use crate::bound::PrefixBound;

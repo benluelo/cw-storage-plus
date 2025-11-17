@@ -1,6 +1,9 @@
 // this module requires iterator to be useful at all
 #![cfg(feature = "iterator")]
 
+use alloc::boxed::Box;
+use alloc::vec::Vec;
+
 use crate::namespace::Namespace;
 use crate::PrefixBound;
 use cosmwasm_std::{StdError, StdResult, Storage};

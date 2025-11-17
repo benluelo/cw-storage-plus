@@ -1,5 +1,9 @@
 use cosmwasm_std::{storage_keys::namespace_with_key, Addr};
 
+use alloc::string::String;
+use alloc::vec;
+use alloc::vec::Vec;
+
 use crate::de::KeyDeserialize;
 use crate::int_key::IntKey;
 
@@ -310,7 +314,7 @@ macro_rules! integer_prefix {
     (for $($t:ty, $v:tt),+) => {
         $(impl<'a> Prefixer<'a> for $t {
             fn prefix(&self) -> Vec<Key> {
-                vec![Key::$v(self.to_cw_bytes())]
+                alloc::vec![Key::$v(self.to_cw_bytes())]
             }
         })*
     }

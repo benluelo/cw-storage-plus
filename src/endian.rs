@@ -7,7 +7,9 @@
 // TODO: figure out these macros and let us replace (self: Self) with self
 #![allow(clippy::needless_arbitrary_self_type)]
 
-use std::mem;
+use core::mem;
+
+use alloc::vec::Vec;
 
 pub trait Endian: Sized + Copy {
     type Buf: AsRef<[u8]> + AsMut<[u8]> + Into<Vec<u8>> + Default;

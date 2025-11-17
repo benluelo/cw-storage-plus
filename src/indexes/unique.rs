@@ -1,7 +1,10 @@
 // this module requires iterator to be useful at all
 #![cfg(feature = "iterator")]
 
-use std::marker::PhantomData;
+use alloc::boxed::Box;
+use alloc::vec::Vec;
+
+use core::marker::PhantomData;
 
 use serde::de::DeserializeOwned;
 use serde::{Deserialize, Serialize};

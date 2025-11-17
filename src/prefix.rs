@@ -1,13 +1,16 @@
 #![cfg(feature = "iterator")]
 use core::fmt;
+use core::fmt::Debug;
+use core::marker::PhantomData;
 use cosmwasm_std::storage_keys::to_length_prefixed_nested;
 use serde::de::DeserializeOwned;
 use serde::Serialize;
-use std::fmt::Debug;
-use std::marker::PhantomData;
 
+use alloc::boxed::Box;
+use alloc::vec::Vec;
+
+use core::ops::Deref;
 use cosmwasm_std::{Order, Record, StdResult, Storage};
-use std::ops::Deref;
 
 use crate::bound::{PrefixBound, RawBound};
 use crate::de::KeyDeserialize;

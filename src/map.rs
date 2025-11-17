@@ -1,6 +1,10 @@
+use core::marker::PhantomData;
 use serde::de::DeserializeOwned;
 use serde::Serialize;
-use std::marker::PhantomData;
+
+#[cfg(feature = "iterator")]
+use alloc::boxed::Box;
+use alloc::vec::Vec;
 
 #[cfg(feature = "iterator")]
 use crate::bound::{Bound, PrefixBound};

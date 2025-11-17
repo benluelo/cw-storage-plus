@@ -1,11 +1,14 @@
 #![cfg(feature = "iterator")]
 use core::fmt;
+use core::fmt::Debug;
 use serde::de::DeserializeOwned;
 use serde::Serialize;
-use std::fmt::Debug;
 
+use alloc::boxed::Box;
+use alloc::vec::Vec;
+
+use core::ops::Deref;
 use cosmwasm_std::{Order, Record, StdResult, Storage};
-use std::ops::Deref;
 
 use crate::de::KeyDeserialize;
 use crate::iter_helpers::{deserialize_kv, deserialize_v};

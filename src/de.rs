@@ -1,5 +1,9 @@
-use std::array::TryFromSliceError;
-use std::convert::TryInto;
+use alloc::string::String;
+use alloc::string::ToString;
+use alloc::vec::Vec;
+
+use core::array::TryFromSliceError;
+use core::convert::TryInto;
 
 use cosmwasm_std::{Addr, StdError, StdResult};
 

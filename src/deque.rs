@@ -1,4 +1,4 @@
-use std::{any::type_name, convert::TryInto, marker::PhantomData};
+use core::{any::type_name, convert::TryInto, marker::PhantomData};
 
 use cosmwasm_std::{
     from_json, storage_keys::namespace_with_key, to_json_vec, StdError, StdResult, Storage,
@@ -175,7 +175,9 @@ impl<T: Serialize + DeserializeOwned> Deque<T> {
 
         let pos = head.wrapping_add(pos);
         self.get_unchecked(storage, pos)
-            .and_then(|v| v.ok_or_else(|| StdError::not_found(format!("deque position {}", pos))))
+            .and_then(|v| {
+                v.ok_or_else(|| StdError::not_found(alloc::format!("deque position {}", pos)))
+            })
             .map(Some)
     }
 

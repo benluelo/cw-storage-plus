@@ -1,7 +1,10 @@
 #![cfg(feature = "iterator")]
 
+use alloc::string::String;
+use alloc::vec::Vec;
+
+use core::marker::PhantomData;
 use cosmwasm_std::Addr;
-use std::marker::PhantomData;
 
 use crate::de::KeyDeserialize;
 use crate::{Prefixer, PrimaryKey};

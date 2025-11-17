@@ -13,6 +13,11 @@ For more information on this package, please check out the
 [README](https://github.com/CosmWasm/cw-plus/blob/main/packages/storage-plus/README.md).
 */
 
+#![cfg_attr(not(any(feature = "std", test)), no_std)]
+#![allow(mismatched_lifetime_syntaxes)]
+
+extern crate alloc;
+
 mod bound;
 mod de;
 mod deque;

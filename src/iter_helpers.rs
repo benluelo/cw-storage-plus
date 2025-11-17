@@ -1,5 +1,7 @@
 #![cfg(feature = "iterator")]
 
+use alloc::vec::Vec;
+
 use serde::de::DeserializeOwned;
 
 use cosmwasm_std::{from_json, Record, StdResult};

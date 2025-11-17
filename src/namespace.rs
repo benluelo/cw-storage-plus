@@ -1,4 +1,5 @@
-use std::borrow::Cow;
+use alloc::borrow::Cow;
+use alloc::string::String;
 
 /// The namespace of a storage container. Meant to be constructed from "stringy" types.
 ///
